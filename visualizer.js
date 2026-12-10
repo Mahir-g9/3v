@@ -19,7 +19,8 @@ class Visualizer {
     initScene() {
         this.scene = new THREE.Scene();
         // Dark background
-        this.scene.background = new THREE.Color(0x050505);
+        const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        this.scene.background = new THREE.Color(isDark ? 0x050505 : 0xf0f0f0);
 
         this.camera = new THREE.PerspectiveCamera(50, this.container.clientWidth / this.container.clientHeight, 0.1, 1000);
         // Fixed camera perspective matching the reference
@@ -102,12 +103,12 @@ class Visualizer {
 
     initBackgroundLines() {
         // Vertical grid lines to give it a scientific/reference look
-        const gridHelper = new THREE.GridHelper(100, 20, 0x333333, 0x222222);
+        const gridHelper = new THREE.GridHelper(100, 20, isDark ? 0x333333 : 0xcccccc, isDark ? 0x222222 : 0xdddddd);
         gridHelper.position.y = -2;
         gridHelper.position.z = -20;
         this.scene.add(gridHelper);
 
-        const verticalGrid = new THREE.GridHelper(100, 20, 0x333333, 0x222222);
+        const verticalGrid = new THREE.GridHelper(100, 20, isDark ? 0x333333 : 0xcccccc, isDark ? 0x222222 : 0xdddddd);
         verticalGrid.rotation.x = Math.PI / 2;
         verticalGrid.position.z = -50;
         verticalGrid.position.y = 20;
